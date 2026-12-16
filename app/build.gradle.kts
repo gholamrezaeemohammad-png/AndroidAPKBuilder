@@ -9,7 +9,23 @@ android {
         applicationId = "com.hushkeyboard"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+        freeCompilerArgs = freeCompilerArgs + listOf("-Xlambdas=class", "-Xsam-conversions=class")
+    }
+    androidResources { noCompress += listOf("onnx") }
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+        resources { excludes += listOf("/META-INF/AL2.0", "/META-INF/LGPL2.1") }
+    }
+}
+dependencies {
+    implementation(files("libs/sherpa-onnx.aar"))
 }
