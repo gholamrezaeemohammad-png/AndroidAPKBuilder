@@ -23,15 +23,16 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         box.addView(status)
         box.addView(Button(this).apply { text = "فعال‌سازی کیبورد"; setOnClickListener { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) } })
         box.addView(Button(this).apply { text = "انتخاب کیبورد"; setOnClickListener { (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker() } })
+        box.addView(Button(this).apply { text = "انتخاب موتور صدای فارسی آوا"; setOnClickListener { runCatching { startActivity(Intent("com.android.settings.TTS_SETTINGS")) }.onFailure { startActivity(Intent(Settings.ACTION_SETTINGS)) } } })
         box.addView(Button(this).apply { text = "آزمایش گفتار به متن"; setOnClickListener { startActivityForResult(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fa-IR").putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "fa-IR").putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(RecognizerIntent.EXTRA_PROMPT, "فارسی صحبت کنید"), 41) } })
-        box.addView(Button(this).apply { text = "آزمایش متن به گفتار"; setOnClickListener { tts?.speak("سلام، این آزمایش صدای فارسی است", TextToSpeech.QUEUE_FLUSH, null, "hush-test") } })
+        box.addView(Button(this).apply { text = "آزمایش متن به گفتار فارسی"; setOnClickListener { tts?.speak("سلام، این آزمایش موتور آفلاین فارسی آوا است", TextToSpeech.QUEUE_FLUSH, null, "hush-test") } })
         setContentView(box)
         tts = TextToSpeech(this, this)
     }
     override fun onInit(code: Int) {
         if (code == TextToSpeech.SUCCESS) {
             val result = tts?.setLanguage(Locale("fa", "IR"))
-            status.text = if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) "صدای فارسی TTS روی گوشی نصب نیست؛ از تنظیمات تبدیل متن به گفتار، صدای فارسی را نصب کن." else "موتور متن‌به‌گفتار آماده است."
+            status.text = if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) "برای صدای آفلاین فارسی، موتور «صدای فارسی آوا» را در تنظیمات گفتار انتخاب کن." else "موتور گفتار آماده است."
         }
     }
     @Deprecated("Deprecated in Android")
