@@ -24,11 +24,13 @@ jobs:
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug APK
+      - name: Build APK
         run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk HushKeyboard.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HushKeyboard-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: HushKeyboard-APK
+          path: HushKeyboard.apk
           retention-days: 30
