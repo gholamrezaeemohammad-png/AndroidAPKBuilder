@@ -27,5 +27,5 @@ android {
     }
 }
 dependencies {
-    implementation(files("libs/sherpa-onnx.aar"))
+    implementation("com.github.k2-fsa.sherpa-onnx:sherpa-onnx:v1.13.5")
 }
