@@ -8,7 +8,7 @@ class PersianWordEngine(context: Context) {
     private val words: List<String> by lazy {
         context.assets.open("dictionary/fa_IR.dic").bufferedReader(Charsets.UTF_8).useLines { lines ->
             lines.drop(1).map { it.substringBefore('/').trim().normalizeFa() }
-                .filter { it.length >= 2 && it.all { c -> c.isLetter() || c == '‌' } }
+                .filter { it.length >= 2 && it.all { c -> c.isLetter() || c.code == 8204 } }
                 .distinct().toList()
         }
     }
@@ -50,4 +50,4 @@ class PersianWordEngine(context: Context) {
         return edits
     }
 }
-private fun String.normalizeFa(): String = replace('ي','ی').replace('ك','ک').replace('ۀ','هٔ').trim()
+private fun String.normalizeFa(): String = replace('ي','ی').replace('ك','ک').replace("ۀ","هٔ").trim()
