@@ -27,5 +27,5 @@ android {
     }
 }
 dependencies {
-    implementation(files("libs/sherpa-onnx-2.0.4.aar"))
+    implementation(files("${projectDir}/libs/sherpa-onnx-2.0.4.aar"))
 }
