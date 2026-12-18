@@ -28,6 +28,12 @@ jobs:
         run: |
           mkdir -p app/libs
           curl -fL --retry 5 --retry-delay 3 -o app/libs/sherpa-onnx-2.0.4.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2.0.4.aar
+      - name: Verify Sherpa AAR
+        run: |
+          ls -lh app/libs/sherpa-onnx-2.0.4.aar
+          unzip -l app/libs/sherpa-onnx-2.0.4.aar | head -40
+          unzip -p app/libs/sherpa-onnx-2.0.4.aar classes.jar > /tmp/sherpa-classes.jar
+          jar tf /tmp/sherpa-classes.jar | grep -E "OfflineTts|com/k2fsa/sherpa/onnx" | head -20
       - name: Build APK
         run: gradle --no-daemon assembleDebug
       - name: Rename APK
